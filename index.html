@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подарки</title>
+<meta name="description" content="Вещи из мини-игры на стриме, которые можно подарить другому игроку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- iPhone с iOS до 16.4 не знает importmap - этот скрипт его учит.
+     Браузерам, которые знают, он не мешает -->
+<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<!-- Шаблон строки и подсказки - в config.js, его можно править -->
+<script src="config.js"></script>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main id="app">
+  <header class="head">
+    <div class="brand">
+      <svg class="gift-ico" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 15c-3.2-6.2-10.6-8.5-12.6-4.4-1.6 3.4 3.9 5.2 12.6 4.4zM24 15c3.2-6.2 10.6-8.5 12.6-4.4 1.6 3.4-3.9 5.2-12.6 4.4z" fill="#ff8fb8" stroke="#7d1d48" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="8" y="15" width="32" height="9" rx="2.4" fill="#b28cff" stroke="#3d2470" stroke-width="2"/>
+        <path d="M10.5 24h27v14.5a2.5 2.5 0 0 1-2.5 2.5H13a2.5 2.5 0 0 1-2.5-2.5z" fill="#8b6cf0" stroke="#3d2470" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M21 15h6v26h-6z" fill="#ffd36b" stroke="#8a5a12" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <div class="titles">
+        <h1 id="title">Подарки</h1>
+        <p id="subtitle">Вещи, которые можно подарить</p>
+      </div>
+    </div>
+    <div class="count-pill" id="count-pill" title="Сколько вещей можно подарить">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11h15v8a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19zM3 7.5h18V11H3zM12 7.5v13M12 7.5c-1.6-3-5.3-4-6.2-2.1-.7 1.6 1.9 2.4 6.2 2.1zm0 0c1.6-3 5.3-4 6.2-2.1.7 1.6-1.9 2.4-6.2 2.1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span id="count-text">0</span>
+    </div>
+  </header>
+
+  <p class="hint" id="hint" hidden></p>
+
+  <div class="tools">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Найти вещь или ID" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button class="clear" id="clear" type="button" title="Очистить" hidden>×</button>
+    </label>
+    <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+    <div class="chips" id="chips" hidden></div>
+  </div>
+
+  <section class="list" id="list" aria-live="polite"></section>
+  <div class="loading" id="loading">Собираю вещи...</div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // Если модули не загрузились (открыто прямо из файла или нет интернета) -
+  // вместо вечной «загрузки» объясняем, что случилось
+  setTimeout(function () {
+    if (window.__giftsReady) return;
+    var el = document.getElementById('loading');
+    var canvas = document.createElement('canvas');
+    var webgl = canvas.getContext && (canvas.getContext('webgl2') || canvas.getContext('webgl'));
+    el.innerHTML = location.protocol === 'file:'
+      ? 'Эту страницу нельзя открыть прямо из файла - браузер не запускает модули с диска.<br>Запусти <b>start_local.bat</b> или открой сайт на GitHub Pages.'
+      : !webgl
+        ? 'Этот браузер не показывает 3D (WebGL). Открой ссылку в другом браузере - например, в Chrome или Safari.'
+        : 'Не удалось загрузить вещи. Проверь интернет: библиотека three.js грузится с cdn.jsdelivr.net.';
+    el.classList.add('error');
+  }, 8000);
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,710 @@
+:root {
+  --ink: #f6f1e9;
+  --muted: rgba(246, 241, 233, 0.62);
+  --faint: rgba(246, 241, 233, 0.14);
+  --panel: rgba(22, 17, 30, 0.86);
+  --panel-line: rgba(255, 255, 255, 0.08);
+  --accent: #8b7bff;
+  --accent-ink: #ffffff;
+  --gift: #ff8fb8;
+  --gold: #ffd36b;
+  --bad: #ff6b7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Rubik", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgba(139, 123, 255, 0.28), transparent 70%),
+    radial-gradient(50% 40% at 90% 10%, rgba(255, 143, 184, 0.18), transparent 70%),
+    linear-gradient(180deg, #1d1530 0%, #120d1c 60%, #0d0a14 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  /* Быстрые нажатия подряд - это нажатия, а не приближение страницы */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Тихий снег на фоне */
+.snow {
+  position: fixed;
+  inset: -20px 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.2px 1.2px at 32% 62%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(2px 2px at 54% 30%, rgba(255, 255, 255, 0.4), transparent 60%),
+    radial-gradient(1.4px 1.4px at 76% 74%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(1.8px 1.8px at 90% 40%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 90%, rgba(255, 255, 255, 0.3), transparent 60%);
+  background-size: 420px 420px;
+  animation: snow 28s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes snow {
+  to { background-position: 60px 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { animation: none; }
+}
+
+#app {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 16px 64px;
+  /* Телефон боком: чёлка экрана не закрывает края */
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+/* ------------------------------------------------------------ шапка */
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gift-ico {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  filter: drop-shadow(0 6px 14px rgba(139, 108, 240, 0.45));
+  animation: wobble 4.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@keyframes wobble {
+  0%, 82%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-7deg); }
+  90% { transform: rotate(6deg); }
+  94% { transform: rotate(-3deg); }
+}
+
+.titles {
+  min-width: 0;
+}
+
+.titles h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.titles p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.count-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 9px 16px 9px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--panel-line);
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-pill svg {
+  width: 22px;
+  height: 22px;
+  color: var(--gift);
+}
+
+.hint {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, rgba(255, 143, 184, 0.16), transparent 60%),
+    var(--panel);
+  box-shadow: inset 3px 0 0 var(--gift), inset 0 0 0 1px var(--panel-line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hint b {
+  color: var(--gold);
+}
+
+/* ------------------------------------------------------------ поиск и разделы */
+
+.tools {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 14px -16px 0;
+  padding: 10px 16px 10px;
+  background: linear-gradient(180deg, rgba(18, 13, 28, 0.94) 70%, rgba(18, 13, 28, 0));
+  backdrop-filter: blur(6px);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search svg {
+  position: absolute;
+  left: 14px;
+  width: 19px;
+  height: 19px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  height: 46px;
+  padding: 0 44px 0 44px;
+  border: 0;
+  border-radius: 14px;
+  outline: none;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--panel-line);
+  font-size: 16px;
+  font-weight: 600;
+  transition: box-shadow 0.2s;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.search input:focus {
+  box-shadow: inset 0 0 0 2px var(--accent), 0 0 22px rgba(139, 123, 255, 0.25);
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search .clear {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.search .clear[hidden] {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs button {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tabs button b {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tabs button[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chips[hidden] {
+  display: none;
+}
+
+.chips button {
+  flex: none;
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chips button.on {
+  background: rgba(139, 123, 255, 0.3);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(139, 123, 255, 0.7);
+}
+
+/* ------------------------------------------------------------ карточки */
+
+.list {
+  margin-top: 6px;
+}
+
+.group h2 {
+  margin: 18px 2px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.group:first-child h2 {
+  margin-top: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 10px;
+}
+
+/* Карточка вещи. --rc - цвет редкости из каталога */
+.card {
+  --rc: rgba(255, 255, 255, 0.4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 9px 9px 10px;
+  border: 1px solid color-mix(in srgb, var(--rc) 30%, transparent);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rc) 14%, transparent), transparent 60%),
+    rgba(255, 255, 255, 0.04);
+  text-align: left;
+  transition: background 0.2s, transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rc) 20%, transparent), transparent 60%),
+    rgba(255, 255, 255, 0.09);
+  border-color: color-mix(in srgb, var(--rc) 55%, transparent);
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card .pic {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--rc) 26%, transparent), transparent 70%);
+  overflow: hidden;
+}
+
+.card .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: pop-in 0.35s ease-out both;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.85); }
+}
+
+/* Пока картинка рисуется */
+.card .pic.wait::after {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.45);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+/* Сколько штук можно подарить */
+.card .count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(12, 9, 18, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.card .name {
+  margin-top: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card .meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.card .rarity {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--rc);
+  white-space: nowrap;
+}
+
+.card .id {
+  min-width: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.32);
+  color: rgba(246, 241, 233, 0.78);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card mark {
+  background: rgba(255, 211, 107, 0.35);
+  color: inherit;
+  border-radius: 3px;
+}
+
+/* Скопировано: карточка вспыхивает, на картинке - галочка */
+.card .done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 16px;
+  background: rgba(20, 14, 30, 0.72);
+  color: #c9ffd9;
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.card .done svg {
+  width: 38px;
+  height: 38px;
+}
+
+.card.copied {
+  border-color: #7ef0a6;
+  box-shadow: 0 0 0 1px #7ef0a6, 0 0 22px rgba(126, 240, 166, 0.35);
+}
+
+.card.copied .done {
+  opacity: 1;
+}
+
+.card.copied .done svg {
+  animation: check 0.4s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+
+@keyframes check {
+  from { transform: scale(0.4); opacity: 0; }
+}
+
+/* Ничего не нашлось / дарить нечего */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 460px;
+  margin: 48px auto;
+  text-align: center;
+}
+
+.empty svg {
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+.empty b {
+  margin-top: 6px;
+  font-size: 18px;
+}
+
+.empty span {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.loading {
+  margin: 60px auto;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.loading.error {
+  color: var(--bad);
+  line-height: 1.6;
+}
+
+.loading[hidden] {
+  display: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: rgba(16, 12, 24, 0.95);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  font-weight: 700;
+  transform: translate(-50%, 30px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.toast code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(139, 123, 255, 0.25);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.toast.bad {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--bad);
+}
+
+@media (max-width: 560px) {
+  #app {
+    padding-top: 16px;
+  }
+
+  .gift-ico {
+    width: 42px;
+    height: 42px;
+  }
+
+  .titles h1 {
+    font-size: 21px;
+  }
+
+  .titles p {
+    font-size: 13px;
+  }
+
+  .count-pill {
+    padding: 7px 12px 7px 10px;
+    font-size: 15px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .card .name {
+    font-size: 13px;
+  }
+}
+
+/* Телефон: три карточки в ряд - вещей много, листать меньше. Редкость и ID
+   под названием, друг под другом */
+@media (max-width: 480px) {
+  .hint {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .group h2 {
+    margin: 14px 2px 8px;
+    font-size: 12px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .card {
+    padding: 6px 6px 7px;
+    border-radius: 13px;
+  }
+
+  .card .pic {
+    border-radius: 9px;
+  }
+
+  .card .count {
+    top: 6px;
+    right: 6px;
+    padding: 1px 7px;
+    font-size: 11px;
+  }
+
+  .card .name {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+
+  .card .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-top: 4px;
+  }
+
+  .card .rarity {
+    font-size: 10px;
+  }
+
+  .card .id {
+    max-width: 100%;
+    padding: 1px 5px;
+    font-size: 10px;
+  }
+
+  .card .done {
+    border-radius: 13px;
+    font-size: 11px;
+  }
+
+  .card .done svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tabs button {
+    padding: 0 10px;
+  }
+}
+
+/* Подсветка при наведении - только там, где есть мышь: на телефоне она
+   «залипает» на карточке после нажатия */
+@media (hover: none) {
+  .card:not(.copied):hover {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--rc) 14%, transparent), transparent 60%),
+      rgba(255, 255, 255, 0.04);
+    border-color: color-mix(in srgb, var(--rc) 30%, transparent);
+  }
+}
