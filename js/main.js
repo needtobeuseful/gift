@@ -11,7 +11,7 @@
 // (по умолчанию «подарить ID»). Её он вставляет в чат стрима. Сам сайт
 // ничего не сохраняет и не проверяет - это делает бот.
 //
-// Без ссылки игрока сайт открывается в режиме каталога: все вещи игры и их ID.
+// Без ссылки игрока сайт показывает каталог публичных вещей и их ID.
 
 import { decodeInventory, decodeWardrobe, LINK_GIFTS, readLink } from './shared/codec.js';
 import { Wardrobe } from './shared/figure.js';
@@ -22,7 +22,7 @@ const $ = (selector) => document.querySelector(selector);
 const CONFIG = Object.assign({
   copyTemplate: 'подарить {id}',
   title: 'Подарки от {name}',
-  titleCatalog: 'Все вещи игры',
+  titleCatalog: 'Каталог вещей',
   hint: '',
   hintCatalog: '',
   empty: 'Свободных вещей пока нет.',
@@ -111,6 +111,7 @@ let broken = '';
 const items = [];   // {key, kind, type, id, name, section, slot, count, rarity}
 
 function addFurniture(type, count) {
+  if (type.private) return;
   items.push({ key: `f:${type.id}`, kind: 'furniture', type, id: type.id, name: type.name, section: sectionOf(type),
     slot: type.surface, count, rarity: type.rarity || '' });
 }
